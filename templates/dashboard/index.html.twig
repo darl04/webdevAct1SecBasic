@@ -4,14 +4,12 @@
 
 {% block body %}
 
-<div class="example-wrapper">
-
     {% if is_granted('ROLE_ADMIN') %}
-        <div class="message admin-message">
+        <div>
             You are logged in as Admin. You have full access.
         </div>
     {% elseif is_granted('ROLE_USER') %}
-        <div class="message user-message">
+        <div>
             You are logged in as Regular User. Limited access granted.
         </div>
     {% endif %}

@@ -9,10 +9,10 @@ security:
                 users:
                     # Passwords below are bcrypt hashes of the string "password" (for testing only).
                     admin:
-                        password: '$2y$13$D8pBhufzdQYZ972RzwqT..b66P.Ql/LK/HwonzWjHyWf21EfwZtHq'
+                        password: $2y$13$mk9wvU8Q4N9kvtKlp5FmZeVinrcKMWsueYyeY2UGVWUJ3ev.DyN8S
                         roles: ['ROLE_ADMIN']
                     user:
-                        password: '$2y$13$D8pBhufzdQYZ972RzwqT..b66P.Ql/LK/HwonzWjHyWf21EfwZtHq'
+                        password: $2y$13$HWZrSWlRzTdLtHJRN06ZieJY1o5zOsgT1uHc.ENhWBvr6Mw.Ckz2q
                         roles: ['ROLE_USER']
     firewalls:
         dev:
@@ -27,16 +27,12 @@ security:
             # https://symfony.com/doc/current/security/impersonating_user.html
             # switch_user: true
 
-    # Role hierarchy: ROLE_ADMIN includes ROLE_USER
-    role_hierarchy:
-        ROLE_ADMIN: ROLE_USER
-
     # Easy way to control access for large sections of your site
     # Note: Only the *first* access control that matches will be used
     access_control:
         # Require authentication to access /dashboard (any logged-in user)
         # This will prompt for HTTP Basic authentication if not logged in
-        - { path: ^/dashboard, roles: ROLE_USER }
+        - { path: ^/dashboard, roles: IS_AUTHENTICATED_FULLY }
         # - { path: ^/admin, roles: ROLE_ADMIN }
         # - { path: ^/profile, roles: ROLE_USER }
         
