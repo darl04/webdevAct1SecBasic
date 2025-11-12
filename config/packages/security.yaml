@@ -4,17 +4,25 @@ security:
         Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface: 'auto'
     # https://symfony.com/doc/current/security.html#loading-the-user-the-user-provider
     providers:
-        users_in_memory: { memory: null }
+        in_memory:
+            memory:
+                users:
+                    # Passwords below are bcrypt hashes of the string "password" (for testing only).
+                    admin:
+                        password: $2y$13$mk9wvU8Q4N9kvtKlp5FmZeVinrcKMWsueYyeY2UGVWUJ3ev.DyN8S
+                        roles: ['ROLE_ADMIN']
+                    user:
+                        password: $2y$13$HWZrSWlRzTdLtHJRN06ZieJY1o5zOsgT1uHc.ENhWBvr6Mw.Ckz2q
+                        roles: ['ROLE_USER']
     firewalls:
         dev:
             pattern: ^/(_(profiler|wdt)|css|images|js)/
             security: false
         main:
             lazy: true
-            provider: users_in_memory
-
-            # activate different ways to authenticate
-            # https://symfony.com/doc/current/security.html#the-firewall
+            http_basic: ~
+            provider: in_memory
+            
 
             # https://symfony.com/doc/current/security/impersonating_user.html
             # switch_user: true
@@ -22,10 +30,12 @@ security:
     # Easy way to control access for large sections of your site
     # Note: Only the *first* access control that matches will be used
     access_control:
-        - { path: ^/dashboard, roles: ROLE_USER }
+        # Require authentication to access /dashboard (any logged-in user)
+        # This will prompt for HTTP Basic authentication if not logged in
+        - { path: ^/dashboard, roles: IS_AUTHENTICATED_FULLY }
         # - { path: ^/admin, roles: ROLE_ADMIN }
         # - { path: ^/profile, roles: ROLE_USER }
-
+        
 when@test:
     security:
         password_hashers:
